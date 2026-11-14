@@ -17,23 +17,22 @@ pub fn solve() -> i64 {
     let mut digits_left = 9;
     let mut numbers_left = LIMIT - 1;
     let mut digits_use = [false; 10];
-    let mut digits_pick = Vec::new();
+    let mut digits_pick = Vec::with_capacity(10);
 
     while digits_left >= 0 {
         let block_count = FACTORIALS[digits_left as usize];
         let number_index = numbers_left / block_count;
         
-        let (mut i, mut j) = (0, 0);
-        while i < digits_use.len() {
-            if !digits_use[i] {
+        let mut j = 0;
+        for (i, value) in digits_use.iter_mut().enumerate() {
+            if !*value {
                 if j == number_index {
-                    digits_use[i] = true;
+                    *value = true;
                     digits_pick.push(i as i64);
                     break;
                 }
                 j += 1;
             }
-            i += 1;
         }
 
         numbers_left -= number_index * block_count;
