@@ -1,20 +1,24 @@
 use num_bigint::BigInt;
 
-pub fn solve() -> i64 {
+pub fn solve_array() -> i64 {
     let a = BigInt::from(1);
     let b = BigInt::from(1);
     let mut fibos = vec![a, b];
 
-    while fibos.last().unwrap().to_string().len() < 1000 {
+    loop {
         let length = fibos.len();
         let c = &fibos[length - 1] + &fibos[length - 2];
+        if c.to_string().len() >= 1000 {
+            break;
+        }
+
         fibos.push(c);
     }
 
-    fibos.len() as i64
+    (fibos.len() + 1) as i64
 }
 
-pub fn solve_no_array() -> i64 {
+pub fn solve_swap() -> i64 {
     let mut a = BigInt::from(1);
     let mut b = BigInt::from(1);
     let mut count = 2;
@@ -27,3 +31,20 @@ pub fn solve_no_array() -> i64 {
 
     count
 }
+
+pub fn solve_compare() -> i64 {
+    let mut a = BigInt::from(1);
+    let mut b = BigInt::from(1);
+    let mut count = 2;
+    let limit = BigInt::from(10).pow(999);
+
+    while &b < &limit {
+        let c = a + &b;
+        a = b;
+        b = c;
+        count += 1;
+    }
+
+    count
+}
+
