@@ -14,8 +14,7 @@ pub fn solve() -> i64 {
 
     for n in (23..).step_by(2) {
         let mut is_prime = true;
-        for j in 0..i {
-            let p = primes[j];
+        for &p in primes.iter().take(i) {
             if n % p == 0 {
                 is_prime = false;
                 break;

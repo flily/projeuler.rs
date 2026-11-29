@@ -39,7 +39,7 @@ pub fn solve_compare() -> i64 {
     let mut count = 2;
     let limit = Integer::from(10).pow(999);
 
-    while &b < &limit {
+    while b < limit {
         let c = a + &b;
         a = b;
         b = c;

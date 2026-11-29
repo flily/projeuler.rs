@@ -182,8 +182,8 @@ impl Hand {
 
     fn is_straight(&self) -> Option<Rank> {
         let base = self.cards[0].value as i64;
-        for i in 1..5 {
-            if self.cards[i].value as i64 != base + i as i64 {
+        for (i, item) in self.cards.iter().enumerate().take(5).skip(1) {
+            if item.value as i64 != base + i as i64 {
                 return None;
             }
         }

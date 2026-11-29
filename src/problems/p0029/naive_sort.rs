@@ -8,7 +8,7 @@ pub fn solve() -> i64 {
             let aa = BigInt::from(a);
             let n = aa.pow(b as u32);
 
-            if let Err(_) = set.binary_search(&n) {
+            if set.binary_search(&n).is_err() {
                 set.push(n);
                 set.sort();
             }
@@ -26,7 +26,7 @@ pub fn solve_prealloc() -> i64 {
             let aa = BigInt::from(a);
             let n = aa.pow(b as u32);
 
-            if let Err(_) = set.binary_search(&n) {
+            if set.binary_search(&n).is_err() {
                 set.push(n);
                 set.sort();
             }
