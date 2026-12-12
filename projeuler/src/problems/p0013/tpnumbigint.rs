@@ -3,7 +3,7 @@ use super::nums::NUMS;
 use num_bigint::BigInt;
 
 fn nums_sum() -> BigInt {
-     let mut sum = BigInt::from(0);
+    let mut sum = BigInt::from(0_u32);
     for n in NUMS {
         let num = BigInt::parse_bytes(n.as_bytes(), 10).unwrap();
         sum += num;
