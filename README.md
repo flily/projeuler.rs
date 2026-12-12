@@ -4,7 +4,7 @@ projeuler.rs
 [![CI](https://github.com/flily/projeuler.rs/actions/workflows/ci.yaml/badge.svg)](https://github.com/flily/projeuler.rs/actions/workflows/ci.yaml)
 ![GitHub](https://img.shields.io/github/license/flily/projeuler.rs)
 ![GitHub top language](https://img.shields.io/github/languages/top/flily/projeuler.rs)
-![Solved problems](https://img.shields.io/github/directory-file-count/flily/projeuler.rs/src%2Fproblems?label=Solved)
+![Solved problems](https://img.shields.io/github/directory-file-count/flily/projeuler.rs/projeuler%2Fsrc%2Fproblems?label=Solved)
 
 Rust solutions for [Project Euler](https://projecteuler.net/) problems.
 Each problem may include multiple solution approaches, to test and benchmark features of in Rust
